@@ -1,0 +1,151 @@
+
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #d8e9ff, #f3f3ff);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+
+
+}
+
+#timer {
+    font-size: 64px;
+    font-weight: 600;
+    color: #2d3748;
+    padding: 20px 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    margin-bottom: 30px;
+    transition: transform 0.2s ease;
+}
+
+#timer:hover {
+    transform: scale(1.03);
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    padding: 12px 26px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.25s;
+}
+
+#startBtn {
+    background: #48bb78;
+    color: white;
+}
+
+#startBtn:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+}
+
+#stopBtn {
+    background: #f56565;
+    color: white;
+}
+
+#stopBtn:hover {
+    background: #e53e3e;
+    transform: translateY(-2px);
+}
+
+#resetBtn {
+    background: #4299e1;
+    color: white;
+}
+
+#resetBtn:hover {
+    background: #3182ce;
+    transform: translateY(-2px);
+}
+
+@keyframes pulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 0.3s ease;
+}
+
+.pulse-bg {
+    animation: pulseBackground 0.3s ease;
+}
+
+@keyframes pulseBackground {
+    0%   { background-color: rgba(255, 255, 255, 0); }
+    50%  { background-color: rgb(9, 9, 9); }
+    100% { background-color: rgba(255, 255, 255, 0); }
+}
+
+#pulse-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: transparent;
+}
+
+
+#pulse-rings {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+
+.ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0px;
+    height: 0px;
+    border-radius: 50%;
+    background: rgba(255, 0, 80, 0.25);
+    transform: translate(-50%, -50%);
+    animation: ringExpand 1s ease-out forwards;
+}
+
+@keyframes ringExpand {
+    0%   { width: 0px; height: 0px; opacity: 0.5; }
+    100% { width: 600px; height: 600px; opacity: 0; }
+}
+
+
+#pulse-zoom {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    background: inherit;
+}
+
+.zoom {
+    animation: zoomPulse 0.35s ease;
+}
+
+@keyframes zoomPulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
